@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Services — Quentin TOHON | Expert Digital Bénin</title>
+<meta name="description" content="Tous les services de Quentin TOHON : sites web, automatisation WhatsApp, solutions restaurant, coaching business.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+:root{
+  --bg:#06060e;--bg2:#0d0b1a;--bg3:#10101c;
+  --card:#131320;--card2:#191928;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);
+  --purple:#7c6af7;--purple2:#9b8aff;--purple3:rgba(124,106,247,0.12);
+  --gold:#e8b84b;--green:#4ade80;--wa:#25D366;
+  --white:#f2f0ea;--g1:#b8b5ae;--g2:#6a6865;--g3:#2e2d2b;
+}
+body{font-family:"DM Sans",sans-serif;background:var(--bg);color:var(--white);line-height:1.6;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;
+  background-image:linear-gradient(rgba(124,106,247,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(124,106,247,0.03) 1px,transparent 1px);
+  background-size:52px 52px;pointer-events:none;z-index:0}
+h1,h2,h3,h4{font-family:"Syne",sans-serif;line-height:1.12;letter-spacing:-0.02em}
+.accent{color:var(--purple2)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:900;padding:14px 0;
+  background:rgba(6,6,14,0.88);backdrop-filter:blur(20px);border-bottom:1px solid var(--border)}
+.nav-in{max-width:1180px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font-family:"Syne",sans-serif;font-size:1.2rem;font-weight:800;color:var(--white);text-decoration:none}
+.logo span{color:var(--purple2)}
+.back-btn{display:inline-flex;align-items:center;gap:8px;color:var(--g1);font-size:0.86rem;text-decoration:none;transition:color 0.2s}
+.back-btn:hover{color:var(--purple2)}
+.nav-cta{display:inline-flex;align-items:center;gap:7px;font-family:"Syne",sans-serif;font-size:0.84rem;font-weight:700;
+  background:var(--purple);color:#fff;padding:9px 20px;border-radius:8px;text-decoration:none;transition:all 0.2s;white-space:nowrap}
+.nav-cta:hover{background:var(--purple2);box-shadow:0 4px 16px rgba(124,106,247,0.4)}
+
+/* PAGE HEADER */
+.page-header{padding:140px 0 80px;text-align:center;position:relative;z-index:1}
+.page-header .tag{display:inline-block;font-size:0.69rem;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--purple2);border:1px solid rgba(124,106,247,0.25);padding:5px 14px;border-radius:100px;margin-bottom:20px}
+.page-header h1{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:800;margin-bottom:16px}
+.page-header p{color:var(--g1);font-size:1rem;max-width:560px;margin:0 auto;line-height:1.7}
+
+/* SERVICES GRID */
+.services-section{padding:0 0 100px;position:relative;z-index:1}
+.services-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:28px;margin-bottom:60px}
+@media(max-width:768px){.services-grid{grid-template-columns:1fr}}
+
+/* SERVICE CARD */
+.svc-card{
+  background:var(--card);border:1px solid var(--border);border-radius:24px;
+  padding:36px 32px;position:relative;overflow:hidden;
+  transition:all 0.35s cubic-bezier(0.23,1,0.32,1);
+  display:flex;flex-direction:column;gap:0;
+}
+.svc-card::before{content:"";position:absolute;top:-80px;right:-80px;
+  width:200px;height:200px;
+  background:radial-gradient(circle,rgba(124,106,247,0.08),transparent 70%);
+  pointer-events:none}
+.svc-card:hover{
+  border-color:rgba(124,106,247,0.4);
+  transform:translateY(-6px);
+  box-shadow:0 24px 60px rgba(0,0,0,0.4),0 0 40px rgba(124,106,247,0.1);
+}
+.svc-card.featured{border-color:var(--purple);background:linear-gradient(155deg,rgba(124,106,247,0.06),var(--card))}
+
+.svc-badge{display:inline-flex;align-items:center;gap:8px;
+  background:var(--purple3);border:1px solid rgba(124,106,247,0.2);
+  color:var(--purple2);font-size:0.7rem;font-weight:700;
+  padding:4px 12px;border-radius:100px;margin-bottom:20px;width:fit-content;
+  text-transform:uppercase;letter-spacing:0.07em}
+.svc-icon{font-size:2.4rem;margin-bottom:16px;display:block;line-height:1}
+.svc-name{font-size:1.4rem;font-weight:800;margin-bottom:10px}
+.svc-desc{font-size:0.92rem;color:var(--g1);line-height:1.7;margin-bottom:24px}
+
+/* Features list */
+.svc-features{list-style:none;display:flex;flex-direction:column;gap:10px;margin-bottom:28px}
+.svc-features li{display:flex;align-items:flex-start;gap:10px;font-size:0.86rem;color:var(--g1)}
+.feat-check{color:var(--purple2);font-weight:700;flex-shrink:0;margin-top:1px;font-size:0.88rem}
+
+/* Price block */
+.svc-price-block{
+  margin-top:auto;padding:18px 20px;
+  background:rgba(124,106,247,0.06);border:1px solid rgba(124,106,247,0.15);
+  border-radius:14px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;
+}
+.svc-price-label{font-size:0.7rem;color:var(--g2);text-transform:uppercase;letter-spacing:0.06em}
+.svc-price-amount{font-family:"Syne",sans-serif;font-size:1.8rem;font-weight:800;color:var(--purple2);line-height:1}
+.svc-price-cur{font-size:0.78rem;color:var(--g1)}
+.svc-price-note{font-size:0.72rem;color:var(--g2);display:block;margin-top:2px}
+.svc-btn{
+  margin-left:auto;display:inline-flex;align-items:center;gap:8px;
+  background:var(--purple);color:#fff;
+  font-family:"Syne",sans-serif;font-size:0.84rem;font-weight:700;
+  padding:11px 22px;border-radius:9px;text-decoration:none;
+  transition:all 0.22s;white-space:nowrap;flex-shrink:0;
+}
+.svc-btn:hover{background:var(--purple2);box-shadow:0 4px 18px rgba(124,106,247,0.4);transform:translateY(-1px)}
+@media(max-width:500px){.svc-price-block{flex-direction:column;align-items:flex-start}.svc-btn{width:100%;justify-content:center;margin-left:0}}
+
+/* FEATURED BADGE */
+.hot-badge{position:absolute;top:20px;right:20px;
+  background:linear-gradient(90deg,var(--purple),var(--purple2));
+  color:#fff;font-family:"Syne",sans-serif;font-size:0.68rem;font-weight:800;
+  padding:4px 14px;border-radius:100px;letter-spacing:0.06em}
+
+/* CTA BOTTOM */
+.bottom-cta{
+  background:var(--card);border:1px solid var(--border);border-radius:24px;
+  padding:56px 48px;text-align:center;position:relative;overflow:hidden;
+}
+.bottom-cta::before{content:"";position:absolute;top:-80px;left:50%;transform:translateX(-50%);
+  width:400px;height:300px;
+  background:radial-gradient(circle,rgba(124,106,247,0.1),transparent 65%);pointer-events:none}
+.bottom-cta h2{font-size:clamp(1.7rem,3.5vw,2.4rem);margin-bottom:14px}
+.bottom-cta p{color:var(--g1);font-size:0.95rem;max-width:500px;margin:0 auto 32px;line-height:1.7}
+.bottom-cta-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media(max-width:500px){.bottom-cta{padding:36px 20px}.bottom-cta-btns{flex-direction:column}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:8px;font-family:"Syne",sans-serif;font-weight:700;
+  font-size:0.9rem;padding:13px 26px;border-radius:9px;text-decoration:none;transition:all 0.22s;white-space:nowrap}
+.btn-purple{background:var(--purple);color:#fff}
+.btn-purple:hover{background:var(--purple2);box-shadow:0 6px 22px rgba(124,106,247,0.4);transform:translateY(-1px)}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:#20bc5a;box-shadow:0 6px 22px rgba(37,211,102,0.35);transform:translateY(-1px)}
+.btn-ghost{background:transparent;color:var(--g1);border:1px solid var(--border2)}
+.btn-ghost:hover{border-color:var(--purple);color:var(--purple2)}
+
+/* WA float */
+.wa-float{position:fixed;bottom:24px;right:24px;z-index:800;width:54px;height:54px;border-radius:50%;
+  background:var(--wa);color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;text-decoration:none;box-shadow:0 8px 24px rgba(37,211,102,0.4);
+  animation:wab 3s ease-in-out infinite;transition:transform 0.2s}
+.wa-float:hover{transform:scale(1.1)}
+@keyframes wab{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+
+/* Card entrance animation */
+@keyframes cardIn{
+  from{opacity:0;transform:perspective(600px) rotateX(15deg) translateY(30px)}
+  to{opacity:1;transform:perspective(600px) rotateX(0) translateY(0)}
+}
+.svc-card{animation:cardIn 0.6s cubic-bezier(0.23,1,0.32,1) both}
+.svc-card:nth-child(1){animation-delay:0.05s}
+.svc-card:nth-child(2){animation-delay:0.12s}
+.svc-card:nth-child(3){animation-delay:0.19s}
+.svc-card:nth-child(4){animation-delay:0.26s}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-in">
+    <a href="index.html" class="logo">Q<span>.</span>TOHON</a>
+    <a href="index.html" class="back-btn">← Retour au site</a>
+    <a href="https://wa.me/+22953538609?text=Bonjour%20Quentin%2C%20je%20viens%20de%20la%20page%20Services%20de%20votre%20site.%20Je%20souhaite%20d%C3%A9marrer%20un%20projet." class="nav-cta" target="_blank">💬 Démarrer un projet</a>
+  </div>
+</nav>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="wrap">
+    <div class="tag">Mes services</div>
+    <h1>Tout ce que je construis<br><span class="accent">pour ton business</span></h1>
+    <p>Des solutions digitales concrètes, adaptées au marché africain, livrées dans les délais — avec un vrai suivi.</p>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section class="services-section">
+  <div class="wrap">
+    <div class="services-grid">
+
+      <!-- SERVICE 1 : Site Web -->
+      <div class="svc-card">
+        <div class="svc-badge">🌐 Web</div>
+        <span class="svc-icon">💻</span>
+        <h2 class="svc-name">Création de Site Web Professionnel</h2>
+        <p class="svc-desc">Un site rapide, moderne et optimisé qui transforme tes visiteurs en clients. Conçu pour inspirer confiance dès la première seconde et générer des contacts 24h/24.</p>
+        <ul class="svc-features">
+          <li><span class="feat-check">✓</span>Design sur mesure adapté à ton image</li>
+          <li><span class="feat-check">✓</span>100% optimisé mobile (responsive)</li>
+          <li><span class="feat-check">✓</span>Bouton WhatsApp et formulaire intégrés</li>
+          <li><span class="feat-check">✓</span>Référencement Google (SEO) de base</li>
+          <li><span class="feat-check">✓</span>Intégration réseaux sociaux</li>
+          <li><span class="feat-check">✓</span>Analytics et suivi des visiteurs</li>
+          <li><span class="feat-check">✓</span>Livraison en 7 à 14 jours</li>
+        </ul>
+        <div class="svc-price-block">
+          <div>
+            <div class="svc-price-label">À partir de</div>
+            <div><span class="svc-price-amount">50 000</span><span class="svc-price-cur"> FCFA</span></div>
+            <span class="svc-price-note">Paiement unique · Livré en 7 jours</span>
+          </div>
+          <a href="https://vmzbmxrj.mychariow.shop/prd_3nt0hd" class="svc-btn" target="_blank">Démarrer →</a>
+        </div>
+      </div>
+
+      <!-- SERVICE 2 : Solution Restaurant -->
+      <div class="svc-card featured">
+        <div class="hot-badge">⭐ POPULAIRE</div>
+        <div class="svc-badge">🍽️ Restaurant</div>
+        <span class="svc-icon">🍽️</span>
+        <h2 class="svc-name">Solution Digitale pour Restaurant</h2>
+        <p class="svc-desc">Un menu QR code interactif, un système de réservation en ligne et une vitrine digitale complète qui remplissent tes tables et simplifient la gestion — même sans équipe dédiée.</p>
+        <ul class="svc-features">
+          <li><span class="feat-check">✓</span>Menu digital avec QR Code personnalisé</li>
+          <li><span class="feat-check">✓</span>Système de réservation en ligne automatique</li>
+          <li><span class="feat-check">✓</span>Commande à table via téléphone</li>
+          <li><span class="feat-check">✓</span>Gestion facile du menu (ajout, modification)</li>
+          <li><span class="feat-check">✓</span>Notifications WhatsApp pour chaque commande</li>
+          <li><span class="feat-check">✓</span>Page Google My Business optimisée</li>
+          <li><span class="feat-check">✓</span>Livraison en 10 jours</li>
+        </ul>
+        <div class="svc-price-block">
+          <div>
+            <div class="svc-price-label">À partir de</div>
+            <div><span class="svc-price-amount">90 000</span><span class="svc-price-cur"> FCFA</span></div>
+            <span class="svc-price-note">Paiement unique · Livré en 10 jours</span>
+          </div>
+          <a href="https://vmzbmxrj.mychariow.shop/prd_kck9wc" class="svc-btn" target="_blank">Démarrer →</a>
+        </div>
+      </div>
+
+      <!-- SERVICE 3 : Bot WhatsApp & IA -->
+      <div class="svc-card">
+        <div class="svc-badge">🤖 IA</div>
+        <span class="svc-icon">🤖</span>
+        <h2 class="svc-name">Automatisation WhatsApp & Agent IA</h2>
+        <p class="svc-desc">Un agent intelligent qui répond à tes clients 24h/24, prend les commandes, envoie des confirmations et relance les prospects — sans toi. Ton business travaille même quand tu dors.</p>
+        <ul class="svc-features">
+          <li><span class="feat-check">✓</span>Réponses automatiques intelligentes 24h/24</li>
+          <li><span class="feat-check">✓</span>Prise de commande et confirmation auto</li>
+          <li><span class="feat-check">✓</span>Relances et rappels automatiques</li>
+          <li><span class="feat-check">✓</span>Qualification automatique des prospects</li>
+          <li><span class="feat-check">✓</span>Intégration avec ton business existant</li>
+          <li><span class="feat-check">✓</span>Tableau de bord de suivi des conversations</li>
+          <li><span class="feat-check">✓</span>Formation incluse à l'utilisation</li>
+        </ul>
+        <div class="svc-price-block">
+          <div>
+            <div class="svc-price-label">À partir de</div>
+            <div><span class="svc-price-amount">60 000</span><span class="svc-price-cur"> FCFA</span></div>
+            <span class="svc-price-note">Setup unique · Selon complexité</span>
+          </div>
+          <a href="https://vmzbmxrj.mychariow.shop/prd_k0no3m" class="svc-btn" target="_blank">Démarrer →</a>
+        </div>
+      </div>
+
+      <!-- SERVICE 4 : Coaching Business -->
+      <div class="svc-card">
+        <div class="svc-badge">🚀 Coaching</div>
+        <span class="svc-icon">💡</span>
+        <h2 class="svc-name">Coaching & Idéation Business</h2>
+        <p class="svc-desc">Tu as une idée mais tu ne sais pas par où commencer ? Je t'aide à valider ton concept, définir ton modèle économique et construire un plan d'action concret pour lancer rapidement.</p>
+        <ul class="svc-features">
+          <li><span class="feat-check">✓</span>Analyse et validation de ton idée business</li>
+          <li><span class="feat-check">✓</span>Identification de ta cible client</li>
+          <li><span class="feat-check">✓</span>Modèle de revenus adapté au marché africain</li>
+          <li><span class="feat-check">✓</span>Stratégie de lancement personnalisée</li>
+          <li><span class="feat-check">✓</span>Sélection des outils digitaux adaptés</li>
+          <li><span class="feat-check">✓</span>Plan d'action écrit livré sous 48h</li>
+          <li><span class="feat-check">✓</span>Suivi WhatsApp pendant 7 jours</li>
+        </ul>
+        <div class="svc-price-block">
+          <div>
+            <div class="svc-price-label">À partir de</div>
+            <div><span class="svc-price-amount">20 000</span><span class="svc-price-cur"> FCFA</span></div>
+            <span class="svc-price-note">Session 1h · Plan d'action inclus</span>
+          </div>
+          <a href="https://vmzbmxrj.mychariow.shop/prd_01ncj4" class="svc-btn" target="_blank">Réserver →</a>
+        </div>
+      </div>
+
+    </div><!-- /services-grid -->
+
+    <!-- OFFRES PACKAGÉES -->
+    <div style="margin-bottom:60px">
+      <h2 style="font-size:clamp(1.6rem,3vw,2.2rem);text-align:center;margin-bottom:12px">Offres <span class="accent">packagées</span></h2>
+      <p style="text-align:center;color:var(--g1);margin-bottom:36px;font-size:0.92rem">Pour aller plus vite et payer moins</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:18px">
+        <!-- Pack Starter -->
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 24px">
+          <div style="font-size:0.72rem;font-weight:700;color:var(--purple2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">⚡ Pack Starter</div>
+          <div style="font-size:0.8rem;color:var(--g2);margin-bottom:18px">Pour démarrer ta présence en ligne</div>
+          <div style="font-family:Syne,sans-serif;font-size:2rem;font-weight:800;line-height:1">50 000<span style="font-size:.78rem;font-weight:500;color:var(--g1)"> FCFA</span></div>
+          <div style="font-size:.72rem;color:var(--g2);margin-bottom:20px">paiement unique · 7 jours</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:22px">
+            <li style="display:flex;gap:8px;font-size:.82rem;color:var(--g1)"><span style="color:var(--purple2);font-weight:700">✓</span>Site vitrine 1 page</li>
+            <li style="display:flex;gap:8px;font-size:.82rem;color:var(--g1)"><span style="color:var(--purple2);font-weight:700">✓</span>Design mobile-first</li>
+            <li style="display:flex;gap:8px;font-size:.82rem;color:var(--g1)"><span style="color:var(--purple2);font-weight:700">✓</span>Bouton WhatsApp</li>
+            <li style="display:flex;gap:8px;font-size:.82rem;color:var(--g1)"><span style="color:var(--purple2);font-weight:700">✓</span>1 mois de support</li>
+          </ul>
+          <a href="https://vmzbmxrj.mychariow.shop/prd_cyg9aw" style="display:block;text-align:center;padding:11px;border-radius:8px;border:1px solid var(--border2);color:var(--g1);font-family:Syne,sans-serif;font-size:.85rem;font-weight:700;text-decoration:none;transition:all .2s" target="_blank">Démarrer →</a>
+        </div>
+        <!-- Pack Business (featured) -->
+        <div style="background:linear-gradient(155deg,rgba(124,106,247,.08),var(--card));border:1px solid var(--purple);border-radius:18px;padding:28px 24px;position:relative">
+          <div style="position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,var(--purple),var(--purple2));color:#fff;font-family:Syne,sans-serif;font-size:.67rem;font-weight:800;padding:4px 16px;border-radius:100px;white-space:nowrap">⭐ LE PLUS CHOISI</div>
+          <div style="font-size:0.72rem;font-weight:700;color:var(--purple2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">🔥 Pack Business</div>
+          <div style="font-size:0.8rem;color:var(--g2);margin-bottom:18px">Solution complète</div>
+          <div style="font-family:Syne,sans-serif;font-size:2rem;font-weight:800;line-height:1">100 000<span style="font-size:.78rem;font-weight:500;color:var(--g1)"> FCFA</span></div>
+          <div style="font-size:.72rem;color:var(--g2);margin-bottom:20px">paiement unique · 14 jours</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:22px">
+            <li style="display:flex;gap:8px;font-size:.82rem;color:var(--g1)"><span style="color:var(--purple2);font-weight:700">✓</span>Site web multi-pages</li>
+            <li style="display:flex;gap:8px;font-size:.82rem;color:var(--g1)"><span style="color:var(--purple2);font-weight:700">✓</span>Bot WhatsApp automatique</li>
+            <li style="display:flex;gap:8px;font-size:.82rem;color:var(--g1)"><span style="color:var(--purple2);font-weight:700">✓</span>SEO Google</li>
+            <li style="display:flex;gap:8px;font-size:.82rem;color:var(--g1)"><span style="color:var(--purple2);font-weight:700">✓</span>Analytics inclus</li>
+            <li style="display:flex;gap:8px;font-size:.82rem;color:var(--g1)"><span style="color:var(--purple2);font-weight:700">✓</span>3 mois de support</li>
+          </ul>
+          <a href="https://vmzbmxrj.mychariow.shop/prd_xjdd9g" style="display:block;text-align:center;padding:11px;border-radius:8px;background:linear-gradient(135deg,var(--purple),var(--purple2));color:#fff;font-family:Syne,sans-serif;font-size:.85rem;font-weight:700;text-decoration:none;transition:all .2s" target="_blank">Je veux ça →</a>
+        </div>
+        <!-- Pack Restaurant Pro -->
+        <div style="background:var(--card);border:1px solid var(--border);border-radius:18px;padding:28px 24px">
+          <div style="font-size:0.72rem;font-weight:700;color:var(--purple2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:6px">🍽️ Restaurant Pro</div>
+          <div style="font-size:0.8rem;color:var(--g2);margin-bottom:18px">Pour restaurants et maquis</div>
+          <div style="font-family:Syne,sans-serif;font-size:2rem;font-weight:800;line-height:1">90 000<span style="font-size:.78rem;font-weight:500;color:var(--g1)"> FCFA</span></div>
+          <div style="font-size:.72rem;color:var(--g2);margin-bottom:20px">paiement unique · 10 jours</div>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:9px;margin-bottom:22px">
+            <li style="display:flex;gap:8px;font-size:.82rem;color:var(--g1)"><span style="color:var(--purple2);font-weight:700">✓</span>Menu digital QR Code</li>
+            <li style="display:flex;gap:8px;font-size:.82rem;color:var(--g1)"><span style="color:var(--purple2);font-weight:700">✓</span>Réservation en ligne</li>
+            <li style="display:flex;gap:8px;font-size:.82rem;color:var(--g1)"><span style="color:var(--purple2);font-weight:700">✓</span>Bot WhatsApp commandes</li>
+            <li style="display:flex;gap:8px;font-size:.82rem;color:var(--g1)"><span style="color:var(--purple2);font-weight:700">✓</span>Google My Business</li>
+            <li style="display:flex;gap:8px;font-size:.82rem;color:var(--g1)"><span style="color:var(--purple2);font-weight:700">✓</span>3 mois de support</li>
+          </ul>
+          <a href="https://vmzbmxrj.mychariow.shop/prd_tskfaj" style="display:block;text-align:center;padding:11px;border-radius:8px;border:1px solid var(--border2);color:var(--g1);font-family:Syne,sans-serif;font-size:.85rem;font-weight:700;text-decoration:none;transition:all .2s" target="_blank">Démarrer →</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOTTOM CTA -->
+    <div class="bottom-cta">
+      <h2>Tu ne sais pas quel service choisir ?</h2>
+      <p>Écris-moi sur WhatsApp, je t'aide à identifier exactement ce dont ton business a besoin — sans engagement.</p>
+      <div class="bottom-cta-btns">
+        <a href="https://wa.me/+22953538609?text=Bonjour%20Quentin%2C%20je%20viens%20de%20votre%20page%20Services%20et%20j'ai%20besoin%20de%20conseils%20pour%20choisir%20le%20bon%20service%20pour%20mon%20business." class="btn btn-wa" target="_blank">💬 Me conseiller sur WhatsApp</a>
+        <a href="index.html" class="btn btn-ghost">← Retour au site</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/+22953538609?text=Bonjour%20Quentin%2C%20je%20viens%20de%20la%20page%20Services%20de%20votre%20site." class="wa-float" target="_blank">💬</a>
+
+<script>
+// 3D tilt on cards
+document.querySelectorAll(".svc-card").forEach(function(card) {
+  card.addEventListener("mousemove", function(e) {
+    var r = card.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width  - 0.5;
+    var y = (e.clientY - r.top)  / r.height - 0.5;
+    card.style.transition = "transform 0.08s ease, box-shadow 0.08s ease";
+    card.style.transform = "perspective(700px) rotateX("+(-y*12)+"deg) rotateY("+(x*14)+"deg) translateY(-6px) scale(1.01)";
+    card.style.boxShadow = "0 30px 70px rgba(0,0,0,0.4), 0 0 30px rgba(124,106,247,0.12)";
+  });
+  card.addEventListener("mouseleave", function() {
+    card.style.transition = "transform 0.5s cubic-bezier(0.23,1,0.32,1), box-shadow 0.5s ease";
+    card.style.transform = ""; card.style.boxShadow = "";
+  });
+});
+</script>
+</body>
+</html>
